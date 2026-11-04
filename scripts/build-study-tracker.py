@@ -66,7 +66,7 @@ for b,block in enumerate(blocks,1):
  c.line(34,y-24,561,y-24)
  line('Block completed: ______ / 16 tasks',34,47,9,True)
  line('G = Guided. I = Independent. Use help; pause or repeat a week whenever useful.',34,33,8)
- line('Full instructions: languageprepie.github.io/informal-letter-ol/pages/plan.html',34,21,8)
+ line('Full instructions: languageprepie.github.io/Preparation-OL/pages/plan.html',34,21,8)
  c.showPage()
 c.save()
 print(output)

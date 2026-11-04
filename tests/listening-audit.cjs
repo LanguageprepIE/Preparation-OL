@@ -10,7 +10,7 @@ const spoken=s=>s.match(/<div id="transcript-text"[^>]*>([\s\S]*?)<\/div>/)[1].r
 let total=0,speeds=0,pages=0,audios=new Set();
 for(const file of fs.readdirSync(path.join(root,'pages/listening')).filter(x=>/^(everyday|people|culture|news|weather)-0[1-5]\.html$/.test(x))){
  const id=file.replace('.html',''),rel=`pages/listening/${file}`,s=fs.readFileSync(path.join(root,rel),'utf8'),old=original(rel).toString();
- if(intact.includes(id))assert.equal(s,old,`${id}: unchanged activity`);
+ if(intact.includes(id))assert.equal(s.replaceAll('/Preparation-OL/','/informal-letter-ol/'),old,`${id}: unchanged activity apart from site URL`);
  assert.equal(spoken(s),spoken(old),`${id}: transcript words preserved`);
  let els={},answers={};
  function el(id){return els[id]??=( {value:'0.85',innerHTML:'',textContent:'',open:false,attrs:{},events:{},classList:{set:new Set(),add(x){this.set.add(x)},remove(x){this.set.delete(x)},contains(x){return this.set.has(x)},toggle(x,on){if(on)this.set.add(x);else this.set.delete(x)}},setAttribute(k,v){this.attrs[k]=String(v)},getAttribute(k){return this.attrs[k]??null},addEventListener(k,f){(this.events[k]??=[]).push(f)},click(){this.onclick?.();for(const f of this.events.click??[])f()},scrollIntoView(){},querySelector(){return el('source')}})}

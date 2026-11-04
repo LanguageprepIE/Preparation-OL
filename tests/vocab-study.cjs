@@ -22,7 +22,7 @@ for(const id of occurrences)assert.ok(words[id]);
 const base=execFileSync('git',['show','98e573f53145a0915edce896b94aca434ab02da5:pages/vocab.html'],{cwd:root,encoding:'utf8'});
 const vocab=fs.readFileSync(path.join(root,'pages/vocab.html'),'utf8');
 const additions=[...vocab.matchAll(/\n<p class="vocab-study-entry">.*?<\/p>/g)];assert.equal(additions.length,24);
-assert.equal(vocab.replace(/\n<p class="vocab-study-(?:entry|intro)">.*?<\/p>/g,'').replace('<link rel="stylesheet" href="../css/vocab-study-links.css?v=1">',''),base,'All existing vocabulary, examples, year generator and inline scripts must remain byte-identical');
+assert.equal(vocab.replace(/\n<p class="vocab-study-(?:entry|intro)">.*?<\/p>/g,'').replace('<link rel="stylesheet" href="../css/vocab-study-links.css?v=1">','').replaceAll('/Preparation-OL/','/informal-letter-ol/'),base,'All existing vocabulary, examples, year generator and inline scripts must remain identical apart from site URL');
 assert.ok(!vocab.slice(0,vocab.indexOf('<div class="vocab-index-groups">')).includes('vocab-study.html?'));
 for(const [key,group]of Object.entries(sets)){
  const entry=vocab.indexOf('vocab-study.html?set='+key+'"');
