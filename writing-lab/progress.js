@@ -118,7 +118,7 @@ export function report(modules, stages, includeText, now = new Date()) {
     const review = [...targets(state).keys()];
     lines.push('', `${module.id} — ${module.title}`,
       'Stages worked through: ' + (stages.filter(([stage]) => complete(module, state, stage)).map(([, title]) => title).join(', ') || 'None yet'),
-      `Closed activities (latest result per activity): ${count('match')} accepted, ${count('retry')} to revisit, ${count('alternative')} alternatives for review.`,
+      `Closed activities (latest result per activity): accepted ${count('match')}, to revisit ${count('retry')}, alternatives for review ${count('alternative')}.`,
       'Suggested practice: ' + (review.join(', ') || 'No automatic suggestions yet.'),
       'Attempt history:');
     if (!state.history.length) lines.push('  No attempts saved.');

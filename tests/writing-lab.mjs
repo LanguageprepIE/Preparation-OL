@@ -85,7 +85,7 @@ test('round progress, latest feedback, module reset and report categories', () =
   save('W02', { ...progress('W02'), learned: true });
   assert.equal(progress('W01').history.length, 10);
   const summary = report(modules, stages, false);
-  assert.match(summary, /4 accepted, 0 to revisit, 1 alternatives for review/);
+  assert.match(summary, /accepted 4, to revisit 0, alternatives for review 1/);
   assert.match(summary, /Pending teacher review · after viewing an example/);
   assert.match(summary, /Self-check: I gave a verb/);
   assert.doesNotMatch(summary, /Vivo en León|A different wording/);

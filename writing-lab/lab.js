@@ -47,9 +47,10 @@ function button(text, action, className = 'button secondary') {
 }
 
 function saveStatus() {
-  storageStatus.textContent = storageAvailable()
+  const message = storageAvailable()
     ? 'Work stays in this browser on this device. Use fictional details.'
     : 'Browser storage is unavailable or full. Download your report before leaving this page.';
+  if (storageStatus.textContent !== message) storageStatus.textContent = message;
 }
 
 function persist() {
@@ -216,7 +217,7 @@ function renderModule(focusStage = false) {
   panel.append(routes);
   layout.append(sidebar, panel);
   const overview = moduleProgress();
-  overview.classList.add("attempt-overview");
+  overview.classList.add('attempt-overview');
   body.append(layout, overview, exportPanel());
   if (active !== 'checkpoint') {
     const links = unit.id === 'W03'
@@ -602,11 +603,12 @@ function renderWriting(panel) {
       review.append(row);
     });
     const model = el('details', '', 'hint');
-    model.append(el('summary', 'Compare with an example'),
+    const reveal = el('summary', 'Compare with an example');
+    model.append(reveal,
       el('p', 'Compare the details and verbs. Different wording can work.', 'small muted'),
       rich('p', '**' + item.model + '**'));
-    model.addEventListener('toggle', () => {
-      if (!model.open || saved.modelViewed) return;
+    reveal.addEventListener('click', () => {
+      if (model.open || saved.modelViewed) return;
       saved.modelViewed = true;
       persist();
     });
